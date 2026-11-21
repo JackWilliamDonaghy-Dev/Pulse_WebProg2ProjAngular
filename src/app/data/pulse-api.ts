@@ -5,7 +5,7 @@ import { Interaction, InteractionInput, Person, PersonInput } from './pulse.mode
 @Injectable({ providedIn: 'root' })
 export class PulseApi {
   private readonly http = inject(HttpClient);
-  private readonly base = '/api/v1';
+  private readonly base = 'http://localhost:3000/api/v1';
 
   getPeople() {
     return this.http.get<Person[]>(`${this.base}/people`);
