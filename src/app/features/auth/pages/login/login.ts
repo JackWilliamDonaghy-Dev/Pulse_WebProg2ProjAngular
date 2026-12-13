@@ -8,6 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { AuthCustomService } from '../../../../core/auth/auth-custom';
 import { LoginUserDto } from '../../../../core/models/user';
+import { requestError } from '../../../../data/pulse-api';
 
 @Component({
   selector: 'app-login',
@@ -43,7 +44,9 @@ export class LoginComponent{
       .pipe(finalize(() => this.submitting.set(false)))
       .subscribe({
         next: () => this.router.navigateByUrl(this.returnUrl),
-        error: () => this.openErrorSnackBar('Incorrect email or password')
+        error: (error: unknown) => this.openErrorSnackBar(
+    requestError(error, 'Could not log in. Please try again.')
+        )
       });
   }
 

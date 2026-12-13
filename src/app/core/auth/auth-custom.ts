@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { LoginUserDto, RegisterUserDto, User } from '../models/user';
 import { Router } from '@angular/router';
 import { Observable, map, tap } from 'rxjs';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../environments/environment';
 
 interface AuthResponse {
   token: string;
@@ -15,7 +15,7 @@ interface AuthResponse {
 })
 export class AuthCustomService {
 
-private readonly apiUrl = environment.apiUri;
+private readonly apiUrl = `${environment.apiUri}/auth`;
 
   private http = inject(HttpClient);
   private router = inject(Router);
