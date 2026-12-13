@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { AuthCustom } from './auth-custom';
+import { AuthCustomService } from './auth-custom';
 
-describe('AuthCustom', () => {
-  let service: AuthCustom;
+describe('AuthCustomService', () => {
+  let service: AuthCustomService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(AuthCustom);
+    service = TestBed.inject(AuthCustomService);
   });
 
   it('should be created', () => {

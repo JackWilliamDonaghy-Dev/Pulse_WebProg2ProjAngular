@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { Routes, RouterLink } from '@angular/router';
+import { Register } from './features/auth/pages/register/register';
+import { LoginComponent } from './features/auth/pages/login/login';
 
 @Component({
   imports: [RouterLink],
@@ -16,5 +18,7 @@ export const routes: Routes = [
   { path: 'people/:id/interactions/new', loadComponent: () => import('./interactions/interaction-form').then((m) => m.InteractionForm), title: 'Log interaction | Pulse' },
   { path: 'people/:id/interactions/:interactionId/edit', loadComponent: () => import('./interactions/interaction-form').then((m) => m.InteractionForm), title: 'Edit interaction | Pulse' },
   { path: 'people/:id', loadComponent: () => import('./people/person-detail').then((m) => m.PersonDetail), title: 'Contact | Pulse' },
+  { path: 'register', component: Register, title: 'Register | Pulse' },
+  { path: 'login', component: LoginComponent, title: 'Login | Pulse' },
   { path: '**', component: NotFound, title: 'Page not found | Pulse' },
 ];
