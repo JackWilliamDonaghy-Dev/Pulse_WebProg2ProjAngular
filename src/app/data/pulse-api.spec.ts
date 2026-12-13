@@ -11,7 +11,7 @@ it('passes the contact ID to the interactions endpoint', () => {
   const api = TestBed.inject(PulseApi);
   const http = TestBed.inject(HttpTestingController);
   api.getInteractions('123').subscribe((response) => expect(response).toEqual([]));
-  const req = http.expectOne(`${environment.apiUri}/api/v1/interactions?personId=123`);
+  const req = http.expectOne(`${environment.apiUri}/interactions?personId=123`);
   expect(req.request.method).toBe('GET');
   req.flush([]);
 });
@@ -21,12 +21,12 @@ it('sends edits with PUT and removes records with DELETE', () => {
   const http = TestBed.inject(HttpTestingController);
   const changes = { date: '2026-11-19T00:00:00Z', type: 'call' as const, notes: 'Called after class.' };
   api.updateInteraction('abc', changes).subscribe();
-  const edit = http.expectOne(`${environment.apiUri}/api/v1/interactions/abc`);
+  const edit = http.expectOne(`${environment.apiUri}/interactions/abc`);
   expect(edit.request.method).toBe('PUT');
   expect(edit.request.body).toEqual(changes);
   edit.flush({ ...changes, _id: 'abc', personId: '123' });
   api.deletePerson('123').subscribe();
-  const remove = http.expectOne(`${environment.apiUri}/api/v1/people/123`);
+  const remove = http.expectOne(`${environment.apiUri}/people/123`);
   expect(remove.request.method).toBe('DELETE');
   remove.flush({ message: 'Person deleted' });
 });
