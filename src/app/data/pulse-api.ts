@@ -1,11 +1,12 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Interaction, InteractionInput, Person, PersonInput } from './pulse.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class PulseApi {
   private readonly http = inject(HttpClient);
-  private readonly base = 'http://localhost:3000/api/v1';
+  private readonly base = environment.apiUri;
 
   getPeople() {
     return this.http.get<Person[]>(`${this.base}/people`);
