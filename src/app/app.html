@@ -3,8 +3,27 @@
   <div class="header-inner">
     <a class="brand" routerLink="/people"><span aria-hidden="true">♥</span> Pulse</a>
     <nav aria-label="Main navigation">
-      <a routerLink="/people" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">People</a>
-    </nav>
+  @if (auth.isAuthenticated()) {
+
+    <a routerLink="/people"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+      People
+    </a>
+
+    <span>{{ auth.currentUser()?.name }}</span>
+
+    <button matButton (click)="auth.logout()">
+      Logout
+    </button>
+
+  } @else {
+
+    <a matButton routerLink="/login">Login</a>
+    <a matButton routerLink="/register">Register</a>
+
+  }
+</nav>
   </div>
 </mat-toolbar>
 <main id="main-content" tabindex="-1"><router-outlet /></main>

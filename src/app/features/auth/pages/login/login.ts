@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatButtonModule } from '@angular/material/button';
@@ -16,7 +16,9 @@ import { LoginUserDto } from '../../../../core/models/user';
   styleUrl: './login.scss'
 })
 
-export class LoginComponent {
+export class LoginComponent{
+  private route = inject(ActivatedRoute);
+  returnUrl: string = '/';
   private fb = inject(NonNullableFormBuilder);
   private authService = inject(AuthCustomService);
   private router = inject(Router);
@@ -40,9 +42,13 @@ export class LoginComponent {
       .login(userCredentials)
       .pipe(finalize(() => this.submitting.set(false)))
       .subscribe({
-        next: () => this.router.navigateByUrl('/'),
+        next: () => this.router.navigateByUrl(this.returnUrl),
         error: () => this.openErrorSnackBar('Incorrect email or password')
       });
+  }
+
+  ngOnInit() {
+      this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
   }
 
   private openErrorSnackBar(message: string): void {
