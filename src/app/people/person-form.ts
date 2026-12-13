@@ -36,12 +36,12 @@ export class PersonForm implements OnInit {
     if (!this.id) return;
     this.api.getPerson(this.id).subscribe({
       next: (person) => {
-        this.originalDate = person.lastContacted;
+        this.originalDate = person.manualLastContacted;
         this.personForm.setValue({
           firstName: person.firstName,
           lastName: person.lastName,
           frequencyDays: person.frequencyDays,
-          lastContacted: dateOnly(person.lastContacted),
+          lastContacted: dateOnly(person.manualLastContacted),
           openers: person.openers.join('\n'),
         });
         this.loading.set(false);

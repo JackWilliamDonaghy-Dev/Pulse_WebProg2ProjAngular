@@ -68,11 +68,21 @@ export class PersonDetail implements OnInit {
     this.confirm({ title: 'Delete interaction?', description: 'This entry will be removed from the contact history.' }, () => {
       this.api.deleteInteraction(item._id).subscribe({
         next: () => {
-          this.interactions.update((rows) => rows.filter((row) => row._id !== item._id));
-          this.notice.set('Interaction deleted.');
-          this.historyHeading()?.nativeElement.focus();
-          this.deleting.set(false);
-        },
+              this.interactions.update(
+                  (rows) => rows.filter((row) => row._id !== item._id)
+              );
+
+              this.notice.set('Interaction deleted.');
+              this.historyHeading()?.nativeElement.focus();
+              this.deleting.set(false);
+
+              this.api.getPerson(this.id).subscribe({
+                  next: (person) => this.person.set(person),
+                  error: () => this.notice.set(
+                      'Interaction deleted, but contact details could not be refreshed.'
+                  )
+              });
+          },
         error: (error: unknown) => this.failDelete(error, 'Could not delete this interaction.'),
       });
     });

@@ -8,6 +8,7 @@ export interface PersonInput {
 
 export interface Person extends PersonInput {
   _id: string;
+  manualLastContacted: string | null;
 }
 
 export function fullName(person: Person): string {
